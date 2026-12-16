@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=ae-game-ad-v10">
   <script>
     document.documentElement.classList.add("js");
   </script>
-  <script src="home.js" defer></script>
+  <script src="home.js?v=ae-game-ad-v10" defer></script>
 </head>
 <body class="is-loading">
   <a class="skip-link" href="#works">跳到作品展示</a>
@@ -74,11 +74,9 @@
           <img src="assets/covers/baiwei-shouzhen-cover-v8-anime-tactician.png" alt="百味守阵原创女阵线师在东方幻想山城指挥食灵守阵的二次元游戏封面">
           <span>百味守阵</span>
         </a>
-        <a class="orbit-tile" href="ronin/" data-orbit-tile data-project="侠客行" data-medium="第一人称交互 · 点击挥砍" aria-label="打开侠客行第一人称武士交互作品">
-          <video autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true">
-            <source src="ronin/assets/idle.mp4" type="video/mp4">
-          </video>
-          <span>侠客行</span>
+        <a class="orbit-tile" href="viewer/?work=night-parade" data-orbit-tile data-project="AE买量广告" data-medium="抽卡游戏广告 · 11.2 秒" aria-label="打开AE买量广告播放页">
+          <img src="assets/covers/ae-game-ad-v10.webp" alt="AE买量广告，胧御前手持金扇，潮守澪与乌羽迅从两侧卡牌中亮相">
+          <span>AE买量广告</span>
         </a>
         <a class="orbit-tile" href="viewer/?work=robot-company" data-orbit-tile data-project="机器人公司宣传片" data-medium="AIGC 品牌影像 · 105 秒" aria-label="打开机器人公司宣传片播放页">
           <img src="assets/covers/robot-company-cover.png" alt="机器人公司宣传片海报封面">
@@ -107,25 +105,25 @@
         <div class="showcase-grid" aria-hidden="true"></div>
 
         <div class="work-visuals">
-          <a class="work-visual is-active" href="ronin/" data-featured-link aria-label="打开侠客行">
-            <img src="assets/covers/ronin-first-person-cover.jpg" alt="" data-featured-image>
+          <a class="work-visual is-active" href="viewer/?work=night-parade" data-featured-link aria-label="打开AE买量广告">
+            <img src="assets/covers/ae-game-ad-v10.webp" alt="AE买量广告" data-featured-image>
           </a>
         </div>
 
         <div class="work-copy">
-          <p class="work-index"><span data-item-number>01</span> / <span data-item-total>03</span></p>
+          <p class="work-index"><span data-item-number>01</span> / <span data-item-total>06</span></p>
           <article class="work-card is-active">
-            <p class="work-type" data-featured-type>UI / REALTIME INTERACTION</p>
-            <h2 data-featured-title>侠客行</h2>
-            <p data-featured-description>点击画面触发挥砍反馈的第一人称实时交互。</p>
-            <a href="ronin/" data-featured-button>进入作品</a>
+            <p class="work-type" data-featured-type>VIDEO / GAME AD</p>
+            <h2 data-featured-title>AE买量广告</h2>
+            <p data-featured-description>潮守澪摇铃，乌羽迅掷信。第三张牌翻过来，胧御前从金色日蚀中现身。</p>
+            <a href="viewer/?work=night-parade" data-featured-button>进入作品</a>
           </article>
         </div>
 
         <nav class="work-rail" role="tablist" aria-label="作品分类">
-          <button class="is-active" type="button" role="tab" aria-selected="true" data-category-trigger="ui">UI · 03</button>
+          <button type="button" role="tab" aria-selected="false" data-category-trigger="ui">UI · 02</button>
           <button type="button" role="tab" aria-selected="false" data-category-trigger="ip">IP · 01</button>
-          <button type="button" role="tab" aria-selected="false" data-category-trigger="video">VIDEO · 05</button>
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-category-trigger="video">VIDEO · 06</button>
           <button type="button" role="tab" aria-selected="false" data-category-trigger="game">GAME · 01</button>
         </nav>
 

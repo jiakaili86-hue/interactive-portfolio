@@ -34,7 +34,7 @@
   const AMBIENT_VOLUME = 0.38;
 
   let activeWork = 0;
-  let activeCategory = 0;
+  let activeCategory = Math.max(0, categoryTriggers.findIndex((tab) => tab.getAttribute("aria-selected") === "true"));
   let activeItem = 0;
   let pointerX = 0;
   let pointerY = 0;
@@ -49,7 +49,6 @@
 
   const workCatalog = {
     ui: [
-      { title: "侠客行", type: "UI / REALTIME INTERACTION", description: "点击画面触发挥砍反馈的第一人称实时交互。", image: "assets/covers/ronin-first-person-cover.jpg", href: "ronin/" },
       { title: "粒子溶解实验", type: "UI / WEBGL INTERACTION", description: "用实时粒子与鼠标输入控制人物形体的聚合和溶解。", image: "assets/covers/dissolve-undissolved-v1.png", href: "dissolve/" },
       { title: "WE ARE 26", type: "UI / PHYSICS INTERACTION", description: "基于网页物理反馈制作的可拖拽吊牌交互。", image: "lanyard/assets/lanyard-natural-thin-cord-v3.png", href: "lanyard/" },
     ],
@@ -57,6 +56,7 @@
       { title: "布蜥蜥的一天", type: "IP / CHARACTER DESIGN", description: "原创角色设定、性格表达与系列视觉延展。", image: "buxix-case/assets/06-card-cover.jpg", href: "buxix-case/" },
     ],
     video: [
+      { title: "AE买量广告", type: "VIDEO / GAME AD", description: "潮守澪摇铃，乌羽迅掷信。第三张牌翻过来，胧御前从金色日蚀中现身。", image: "assets/covers/ae-game-ad-v10.webp", href: "viewer/?work=night-parade" },
       { title: "熔岩巨龙对决", type: "VIDEO / GAME BATTLE CG", description: "围绕巨龙对决、技能爆发与环境响应完成的战斗 CG。", image: "assets/covers/game-cg-duel-cover.png", href: "viewer/?work=dragon-duel" },
       { title: "古风江湖叙事", type: "VIDEO / NARRATIVE FILM", description: "以人物关系、江湖氛围与连续镜头组织完成的叙事影像。", image: "assets/covers/costume-narrative-cover.png", href: "viewer/?work=jianghu-story" },
       { title: "生椰拿铁广告", type: "VIDEO / COMMERCIAL FILM", description: "从产品视觉、场景设计到成片节奏独立完成的 AIGC 广告。", image: "assets/covers/coconut-latte-cover.png", href: "viewer/?work=coconut-latte" },
@@ -301,6 +301,7 @@
 
     if (featuredLink) {
       featuredLink.href = item.href;
+      featuredLink.setAttribute("aria-label", "打开" + item.title);
       featuredLink.classList.toggle("work-visual--light-object", Boolean(item.lightObject));
     }
     if (featuredImage) {

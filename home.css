@@ -169,6 +169,8 @@ body:not(.is-loading) .loader {
 }
 
 .site-header {
+  /* The game tile moves beneath the empty part of this header. */
+  pointer-events: none;
   position: fixed;
   z-index: 90;
   top: 0;
@@ -185,6 +187,7 @@ body:not(.is-loading) .loader {
 
 .identity,
 .site-nav {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 18px;
@@ -1447,5 +1450,20 @@ body:not(.is-loading) .scroll-cue {
   .hero-noise,
   .showcase-grid::after {
     display: none;
+  }
+}
+
+/* Fit the English initials and the four-character title together. */
+.work-browser:has([data-featured-link][href$="work=night-parade"]) .work-card h2 {
+  font-size: clamp(2.625rem, 5.8vw, 6rem);
+}
+@media (max-width: 760px) {
+  .work-browser:has([data-featured-link][href$="work=night-parade"]) .work-card h2 {
+    font-size: min(13.5vw, 3.5rem);
+  }
+  .work-browser .work-visuals:has([data-featured-link][href$="work=night-parade"]) {
+    width: min(calc(100% - 40px), 63svh);
+    height: auto;
+    margin-inline: auto;
   }
 }

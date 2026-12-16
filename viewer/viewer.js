@@ -2,6 +2,15 @@
   "use strict";
 
   const works = {
+    "night-parade": {
+      kind: "video",
+      src: "../assets/videos/night-parade-v10-web.mp4",
+      poster: "../assets/covers/night-parade-v10-poster.jpg",
+      format: "portrait",
+      title: "AE买量广告",
+      type: "抽卡游戏广告 · 11.2 SEC",
+      description: "潮守澪摇铃，乌羽迅掷信。第三张牌翻过来，胧御前从金色日蚀中现身。",
+    },
     "dragon-duel": {
       kind: "video",
       src: "../assets/videos/hero-card-left-01-web.mp4",
@@ -63,6 +72,8 @@
 
   if (work.kind === "video") {
     const video = document.createElement("video");
+    if (work.format) mediaHost.closest(".viewer-shell").dataset.format = work.format;
+    if (work.poster) video.poster = work.poster;
     video.src = work.src;
     video.controls = true;
     video.autoplay = true;
