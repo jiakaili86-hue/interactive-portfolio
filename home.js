@@ -49,7 +49,6 @@
 
   const workCatalog = {
     ui: [
-      { title: "粒子溶解实验", type: "UI / WEBGL INTERACTION", description: "用实时粒子与鼠标输入控制人物形体的聚合和溶解。", image: "assets/covers/dissolve-undissolved-v1.png", href: "dissolve/" },
       { title: "WE ARE 26", type: "UI / PHYSICS INTERACTION", description: "基于网页物理反馈制作的可拖拽吊牌交互。", image: "lanyard/assets/lanyard-natural-thin-cord-v3.png", href: "lanyard/" },
     ],
     ip: [
@@ -62,6 +61,7 @@
       { title: "生椰拿铁广告", type: "VIDEO / COMMERCIAL FILM", description: "从产品视觉、场景设计到成片节奏独立完成的 AIGC 广告。", image: "assets/covers/coconut-latte-cover.png", href: "viewer/?work=coconut-latte" },
       { title: "游戏 CG 角色展示", type: "VIDEO / CHARACTER CG", description: "围绕角色气质、服装细节与镜头表现制作的游戏 CG。", image: "assets/covers/game-cg-character-cover.png", href: "viewer/?work=game-cg-character" },
       { title: "机器人公司宣传片", type: "VIDEO / BRAND FILM", description: "面向机器人企业形象与产品能力制作的品牌宣传影像。", image: "assets/covers/robot-company-cover.png", href: "viewer/?work=robot-company" },
+      { title: "Blender 3D建模渲染视频", type: "VIDEO / BLENDER 3D", description: "雨后的港区高架上，钛灰色 17 号驶出水雾，沿干线追上白色 27 号。两车相差 0.02 秒冲过终点。", image: "assets/covers/rainline-17.webp", href: "viewer/?work=rainline" },
     ],
     game: [
       { title: "百味守阵", type: "GAME / PLAYABLE DEMO", description: "独立完成概念、美术与玩法落地的浏览器放置策略 Demo。", image: "assets/covers/baiwei-shouzhen-cover-v8-anime-tactician.png", href: "game/" },

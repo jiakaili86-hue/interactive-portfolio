@@ -1467,3 +1467,21 @@ body:not(.is-loading) .scroll-cue {
     margin-inline: auto;
   }
 }
+
+.work-browser:has([data-featured-link][href$="work=rainline"]) .work-card h2 {
+  font-size: clamp(1.75rem, 3.55vw, 3.875rem);
+  line-height: 1.12;
+  text-transform: none;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .work-browser:has([data-featured-link][href$="work=rainline"]) .work-card h2 {
+    font-size: clamp(1.5rem, 7.9vw, 2.75rem);
+  }
+  .work-browser .work-visuals:has([data-featured-link][href$="work=rainline"]) {
+    top: clamp(76px, calc(35svh - 150px), 155px);
+    width: min(calc(100% - 48px), 45svh);
+    height: auto;
+    margin-inline: auto;
+  }
+}

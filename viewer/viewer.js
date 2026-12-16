@@ -2,6 +2,15 @@
   "use strict";
 
   const works = {
+    "rainline": {
+      kind: "video",
+      src: "../assets/videos/rainline-pace.mp4",
+      poster: "../assets/covers/rainline-17.webp",
+      format: "scope",
+      title: "Blender 3D建模渲染视频",
+      type: "雨线 · 赛车短片 · 24 SEC",
+      description: "雨后的港区高架上，钛灰色 17 号驶出水雾，沿干线追上白色 27 号。两车相差 0.02 秒冲过终点。",
+    },
     "night-parade": {
       kind: "video",
       src: "../assets/videos/night-parade-v10-web.mp4",
