@@ -142,44 +142,59 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		const cleanName = file.split('/').pop().split('?')[0];
-		const splitFiles = {
-			'index.pck': [
-				'parts/index-pck/part-000.bin',
-				'parts/index-pck/part-001.bin',
-				'parts/index-pck/part-002.bin',
-				'parts/index-pck/part-003.bin',
-			],
-			'index.wasm': [
-				'parts/index-wasm/part-000.bin',
-				'parts/index-wasm/part-001.bin',
-				'parts/index-wasm/part-002.bin',
-			],
-		};
-		if (splitFiles[cleanName]) {
-			return Promise.all(splitFiles[cleanName].map(function (part) {
-				return fetch(part).then(function (response) {
-					if (!response.ok) throw new Error(`Failed loading file '${part}'`);
-					return response.arrayBuffer();
+		const cleanName=file.split('/').pop().split('?')[0], parts={"index.pck":[["parts/index-pck/part-000.bin?v=jade16a",4398776],["parts/index-pck/part-001.bin?v=jade16a",4398776],["parts/index-pck/part-002.bin?v=jade16a",4398776],["parts/index-pck/part-003.bin?v=jade16a",4398776]],"index.wasm":[["parts/index-wasm/part-000.bin",16777216],["parts/index-wasm/part-001.bin",16777216],["parts/index-wasm/part-002.bin",4132118]]}[cleanName];
+		if(parts) return (async()=>{
+			const total=parts.reduce((n,p)=>n+p[1],0);
+			const stat=tracker[file];
+			stat.total=total;
+			if(fileSize && total!==fileSize)throw Error('资源版本不一致，请刷新重试');
+			const bad=()=>Error('分片下载不完整，请重新加载游戏');
+			const responses=await Promise.all(parts.map(async p=>{
+				const r=await fetch(p[0]);
+				if(!r.ok)throw bad();
+				return r;
+			}));
+			// Drain response bodies directly. Never hold a list of decoded part arrays.
+			let index=0, reader, received=0;
+			async function next(){
+				while(index<parts.length){
+					const r=responses[index], limit=parts[index][1];
+					if(!r.body){
+						const bytes=new Uint8Array(await r.arrayBuffer());
+						if(bytes.length!==limit)throw bad();
+						stat.loaded+=bytes.length;
+						index++;
+						return bytes;
+					}
+					if(!reader)reader=r.body.getReader();
+					const chunk=await reader.read();
+					if(!chunk.done){
+						received+=chunk.value.byteLength;
+						if(received>limit)throw bad();
+						stat.loaded+=chunk.value.byteLength;
+						return chunk.value;
+					}
+					if(received!==limit)throw bad();
+					reader.releaseLock();reader=null;received=0;index++;
+				}
+				if(stat.loaded!==total)throw bad();
+				stat.done=true;
+				return null;
+			}
+			if(raw && typeof ReadableStream!=='undefined'){
+				const stream=new ReadableStream({
+					async pull(c){const v=await next();if(v)c.enqueue(v);else c.close()},
+					cancel(reason){if(reader)return reader.cancel(reason)}
 				});
-			})).then(function (buffers) {
-				const byteLength = buffers.reduce(function (total, buffer) {
-					return total + buffer.byteLength;
-				}, 0);
-				const merged = new Uint8Array(byteLength);
-				let offset = 0;
-				buffers.forEach(function (buffer) {
-					merged.set(new Uint8Array(buffer), offset);
-					offset += buffer.byteLength;
-				});
-				tracker[file].loaded = byteLength;
-				tracker[file].done = true;
-				if (!raw) return merged.buffer;
-				return new Response(merged, {
-					headers: { 'Content-Type': cleanName.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' },
-				});
-			});
-		}
+				return new Response(stream,{headers:{'Content-Type':cleanName.endsWith('.wasm')?'application/wasm':'application/octet-stream','Content-Length':String(total)}});
+			}
+			const dst=new Uint8Array(total);
+			for(let off=0;;){
+				const v=await next();if(!v)break;
+				dst.set(v,off);off+=v.byteLength;
+			}
+			return raw?new Response(dst,{headers:{'Content-Type':'application/wasm'}}):dst.buffer;
+		})();
 		return fetch(file).then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
