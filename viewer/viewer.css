@@ -165,48 +165,121 @@ a { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
 
-/* Keep the complete 9:16 image and native controls inside the viewport. */
-.viewer-shell[data-format="portrait"] {
-  --film-width: min(46svh, 506px, 100%);
-  justify-items: center;
+/* Portrait films own the first viewport. Keep the navigation in the
+   side margins when there is room, in a short row otherwise. */
+body:has(.viewer-shell[data-format="portrait"]) {
+  --nav-height: 56px;
+  --screen-height: 100vh;
+  --screen-height: 100dvh;
 }
+
+.viewer-header:has(+ .viewer-shell[data-format="portrait"]) {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  height: var(--nav-height);
+  padding: 0 clamp(14px, 3vw, 44px);
+  border: 0;
+}
+
+.viewer-header:has(+ .viewer-shell[data-format="portrait"]) .viewer-brand {
+  width: clamp(100px, 11vw, 148px);
+}
+
+.viewer-header:has(+ .viewer-shell[data-format="portrait"]) .viewer-back {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+}
+
+.viewer-shell[data-format="portrait"] {
+  --film-height: calc(var(--screen-height) - var(--nav-height));
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0;
+}
+
 .viewer-shell[data-format="portrait"] .viewer-stage {
-  width: var(--film-width);
+  width: min(100%, calc(var(--film-height) * 9 / 16));
   aspect-ratio: 9 / 16;
   min-height: 0;
   border: 0;
+  box-shadow: 0 0 56px rgb(0 0 0 / 38%);
 }
+
 .viewer-shell[data-format="portrait"] .viewer-media {
   min-height: 0;
 }
+
 .viewer-shell[data-format="portrait"] video {
-  aspect-ratio: 9 / 16;
+  height: 100%;
   max-height: none;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
 }
+
 .viewer-shell[data-format="portrait"] .viewer-info {
-  width: 100%;
-  align-content: center;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "type" "title" "description";
-  gap: clamp(14px, 2vw, 28px);
+  width: min(100%, 610px);
+  padding: 18px 20px max(28px, env(safe-area-inset-bottom));
+  grid-template-areas: "title type" "description description";
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 12px;
 }
+
 .viewer-shell[data-format="portrait"] h1 {
-  font-size: clamp(2.75rem, 6.1vw, 5.25rem);
-  line-height: 1.06;
+  font: 500 clamp(1.125rem, 1.4vw, 1.375rem) / 1.35 var(--font-body);
 }
-@media (min-width: 761px) {
-  .viewer-shell[data-format="portrait"] {
-    --film-width: min(43vw, 506px, calc(56.25svh - 84px));
-    min-height: calc(100svh - 80px);
-    padding-block: 24px;
-    grid-template-columns: var(--film-width) minmax(0, min(34vw, 460px));
-    align-items: center;
-    justify-content: center;
-    gap: clamp(36px, 7.5vw, 122px);
+
+.viewer-shell[data-format="portrait"] .viewer-type {
+  font-size: 0.8125rem;
+}
+
+.viewer-shell[data-format="portrait"] .viewer-description {
+  max-width: none;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+@media (min-width: 720px) and (min-aspect-ratio: 11/10),
+       (min-width: 520px) and (min-aspect-ratio: 3/2) {
+  body:has(.viewer-shell[data-format="portrait"]) {
+    --nav-height: 0px;
+  }
+
+  .viewer-header:has(+ .viewer-shell[data-format="portrait"]) {
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(60px, 9vh, 88px);
+    pointer-events: none;
+  }
+
+  .viewer-header:has(+ .viewer-shell[data-format="portrait"]) a {
+    pointer-events: auto;
+  }
+
+  .viewer-shell[data-format="portrait"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    height: var(--film-height);
+    background:
+      radial-gradient(ellipse 44% 78% at 52% 40%, #411d1a66, transparent),
+      radial-gradient(ellipse 45% 85% at 47% 62%, #14243877, transparent),
+      #07080a;
   }
 }
-@media (max-width: 760px) {
+
+@media (max-width: 350px) {
   .viewer-shell[data-format="portrait"] .viewer-info {
-    max-width: var(--film-width);
+    grid-template-areas: "title" "type" "description";
+    grid-template-columns: 1fr;
   }
 }
