@@ -5,11 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="KUUP AIGC 作品播放页">
   <title>KUUP AIGC | Work</title>
+  <script>if(window!==top&&window.name==="kuup-exhibit-frame")document.documentElement.classList.add("in-vault")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="viewer.css?v=rainline-1">
   <script src="viewer.js?v=rainline-1" defer></script>
+<style>
+/* A direct link keeps the return control in view. The archive supplies its own toolbar. */
+.viewer-header .viewer-back,
+.viewer-header:has(+ .viewer-shell[data-format="portrait"]) .viewer-back{
+ position:fixed;top:max(14px,env(safe-area-inset-top));right:clamp(14px,3vw,48px);
+ z-index:10;color:#ffe5c3;background:#141315ed;border:1px solid #d9b48485;
+ font:14px var(--font-body);letter-spacing:.04em;border-radius:3px;min-height:42px;
+}
+.viewer-header .viewer-back:hover,.viewer-header .viewer-back:focus-visible{border-color:#ffdfaa;background:#30261f}
+html.in-vault .viewer-header{display:none}
+html.in-vault .viewer-shell{width:100%;padding:0;gap:0;grid-template-columns:minmax(0,1fr)}
+html.in-vault .viewer-shell .viewer-stage{width:100%;height:100vh;height:100dvh;border:0;min-height:0;aspect-ratio:auto;box-shadow:none}
+html.in-vault .viewer-media{min-height:0;min-width:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+html.in-vault .viewer-media video{width:100%;height:100%;max-height:none;object-fit:contain;aspect-ratio:auto}
+html.in-vault .viewer-info{padding:28px max(20px,4vw) 50px;max-width:1450px;margin:auto;width:100%}
+html.in-vault .viewer-info h1{font-size:clamp(22px,3vw,48px);line-height:1.25}
+html.in-vault .viewer-shell[data-format="portrait"] .viewer-info{grid-template-columns:1fr;grid-template-areas:"type" "title" "description"}
+html.in-vault,html.in-vault body{overscroll-behavior:contain;scrollbar-width:thin}
+@media(max-width:760px){
+ .viewer-header .viewer-back,.viewer-header:has(+ .viewer-shell[data-format="portrait"]) .viewer-back{top:max(8px,env(safe-area-inset-top));font-size:13px;min-height:40px}
+ html.in-vault .viewer-info{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
   <header class="viewer-header">
