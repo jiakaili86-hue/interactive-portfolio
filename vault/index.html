@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10"><title>KUUP AIGC · 穹顶藏书室 · 环绕</title>
+<style>
+@font-face{font-family:Ink;src:url(ink.woff2?v=4d3bb21f58)}@font-face{font-family:Roman;src:url(roman.woff2?v=41ec75d7aa)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101114;font:16px/1.6 "Microsoft Yahei",sans-serif;color:#ebe5d9;overflow:hidden}
+button,a{color:inherit;font:inherit;text-decoration:none;background:none;cursor:pointer;padding:0;border:0;touch-action:manipulation;user-select:none}button:hover,a:hover{color:#ffd594}
+:focus-visible{outline:1px solid #ffdc99;outline-offset:5px}button[hidden],a[hidden],[hidden]{display:none!important}
+main{height:100%;isolation:isolate;position:relative;overflow:hidden;user-select:none;background:radial-gradient(ellipse at 38% 23%,#45454a,#212229 44%,#0d0e11 84%);--gold:#edc28a;--dim:#c7bfb2}
+#stage,#panel{width:100%;height:100%;position:absolute;inset:0}#stage{z-index:0;outline:none}#panel{pointer-events:none;z-index:2}
+header{position:absolute;top:max(env(safe-area-inset-top),3.2%);left:3.3vw;right:3.3vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:4}
+header a{pointer-events:auto}header img{width:clamp(98px,9.2vw,168px);display:block;filter:drop-shadow(0 1px 4px #0005)}
+header button,.back{font-size:14px;letter-spacing:.12em;text-shadow:0 2px 4px #000;pointer-events:auto;padding:10px 0}
+#sound svg{height:13px;width:17px;margin-right:8px;vertical-align:-1px;stroke:var(--gold);stroke-width:1.6;fill:none}
+#top{position:absolute;top:5.3%;left:50%;transform:translate(-50%,-50%);text-align:center;display:flex;align-items:center;white-space:nowrap;gap:20px;pointer-events:none}
+#eyebrow{font:500 clamp(15px,2.4vh,29px) Roman,Georgia,serif;letter-spacing:.27em;text-indent:.27em;color:#e7ddcc;text-shadow:0 2px 9px #000}
+#top:before,#top:after{content:"";width:clamp(29px,4vw,68px);height:1px;background:linear-gradient(90deg,transparent,#cdb58a)}#top:after{transform:rotate(180deg)}
+#controls{position:absolute;inset:0;pointer-events:none;z-index:3}
+.clickable{pointer-events:auto;position:absolute;color:transparent;-webkit-tap-highlight-color:transparent}
+#dial{border-radius:50%;touch-action:none}#dial.active{cursor:grab}#dial.active:active{cursor:grabbing}
+#books .binding{pointer-events:auto;position:absolute;cursor:default;border-radius:44% 44% 0 0}
+footer{position:absolute;bottom:max(env(safe-area-inset-bottom),2.1%);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;justify-content:center;z-index:3;pointer-events:none}
+footer>*{pointer-events:auto}
+#label{font:clamp(17px,2.7vh,29px)/1.45 Ink,STKaiti,serif;letter-spacing:.11em;text-shadow:0 1px 8px black;display:flex;align-items:center;gap:14px}
+#label b{font:normal .7em Roman,serif;letter-spacing:.06em;color:var(--gold)}
+#help{font:13px/1.8 "Microsoft YaHei",sans-serif;letter-spacing:.13em;color:var(--dim);text-shadow:0 1px 4px black}
+#home,#back,#listBtn{position:absolute;bottom:3%;left:3.3vw;padding:9px 0;z-index:5;font-size:14px;letter-spacing:.08em}
+#listBtn{right:3.3vw;left:auto}
+#open{font:21px Ink,serif;letter-spacing:.14em;padding:5px 2px;border-bottom:1px solid #d3ac78;color:#ffe2b1;margin-bottom:6px}
+#link{cursor:pointer}
+#loading{position:absolute;inset:0;display:grid;place-items:center;letter-spacing:.4em;background:#101114;font:19px Roman,serif;z-index:5;color:#d1bb9c;pointer-events:none}
+dialog{width:min(93vw,580px);max-height:90svh;background:#16171aee;backdrop-filter:blur(20px);color:#f2e6d6;padding:25px 32px;border:1px solid #796951;box-shadow:0 25px 110px 18px #0008}
+dialog::backdrop{background:#05070bb5}dialog h2{font:23px Ink,serif;letter-spacing:.15em;margin:0 0 16px}#done{position:absolute;right:24px;top:11px;font:30px/1.7 serif}
+nav a{display:flex;align-items:center;gap:21px;border-top:1px solid #fff2;padding:10px 4px;font:19px Ink,serif}
+nav a b,nav a small{font:14px Roman;color:var(--gold)}nav a small{margin-left:auto;font:11px Arial;letter-spacing:.08em}
+@media(max-aspect-ratio:1/1){header{top:2.4%;left:5%;right:5%}#top{top:14%;gap:13px}#eyebrow{font-size:18px}footer{bottom:11%}#help{font-size:12px}#label{font-size:19px}#back,#home{left:5%}#listBtn{right:5%}dialog{padding:20px}nav a{font-size:16px;gap:11px}}
+@media(max-height:600px) and (orientation:landscape){#top{display:none}#label{font-size:16px}footer{bottom:1%}#help{font-size:10px}header{top:2%}header img{width:80px}#sound,#home,#back,#listBtn{font-size:12px}#open{font-size:17px}}
+body[data-state=dial] #top, body[data-state=unlock] #top,body[data-state=zoom] #top,body[data-state=reset] #top{display:none}
+body[data-state=dial] header{background:linear-gradient(#07070990,transparent);inset:0 0 auto;padding:3.2vh 3.3vw 7vh}
+@media(max-aspect-ratio:1/1){body[data-state=dial] header{padding:3vh 5vw 21vh;background:linear-gradient(#09090df0,#09090d90,transparent)}#help{letter-spacing:.06em}body[data-state=read] footer{bottom:13%}}
+#panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 80%,transparent 39%,#07080b2b 67%,#040609af),linear-gradient(transparent 81%,#08090ab0 98%);opacity:.92}
+#top{z-index:2}body:not([data-state=read]) #top{display:none}
+#help{color:#e1d9ce;text-shadow:0 1px 6px #000,0 0 2px #000}
+body[data-state=shelf] #help{font-size:clamp(11px,1.51vh,14px);letter-spacing:.108em}
+body[data-state=shelf] footer{bottom:max(2.12%,env(safe-area-inset-bottom))}
+body[data-state=shelf] #label:not(:empty){padding:2px 10px;background:radial-gradient(ellipse,rgba(5,5,6,.44),transparent 70%)}
+body[data-state=read] #panel:after{opacity:.52}
+@media(max-aspect-ratio:1/1){body[data-state=shelf] footer{bottom:14%}#panel:after{background:linear-gradient(#030408b8,transparent 25%,transparent 67%,#030408b8 92%)}}
+@media(max-height:550px) and (orientation:landscape){body[data-state=shelf] footer{bottom:2%}body[data-state=shelf] #help{font-size:11px}}
+@media(max-aspect-ratio:1/1){
+ #panel:after{background:linear-gradient(#030408b8,transparent 25%,transparent 65%,#07090cc7 82%,#08090c 89%)}
+ body[data-state=read] #panel:after{opacity:1;background:linear-gradient(transparent 61%,#090a0e 77%)}
+ body[data-state=shelf] #panel:after{opacity:1;background:linear-gradient(#05060a89,transparent 17%,transparent 64%,#090b10 87%)}
+}
+#stage{touch-action:none}
+body:not([data-state=shelf]) #stage{touch-action:pan-y}
+@media(pointer:coarse){#books .binding{pointer-events:none}#panel:before{content:"";pointer-events:auto;position:absolute;inset:0 0 auto;height:18%;touch-action:pan-y}}
+#home{display:inline-flex;align-items:center;gap:9px;text-shadow:0 1px 5px #000}
+#home svg{width:18px;stroke:#e3bc85;fill:none;stroke-width:1.2}
+#main.grabbing,#main.grabbing *{cursor:grabbing!important}
+#label:empty{display:none}
+@media(max-width:670px){#home{font-size:12px;gap:5px}}
+body[data-state=shelf] header:before{content:"";position:absolute;inset:-4vh -4vw -4vh;z-index:-1;background:linear-gradient(#05081142,transparent)}
+header img{filter:drop-shadow(0 1px 4px #000) drop-shadow(0 0 9px #000)}
+#sound{text-shadow:0 1px 3px #000,0 0 6px #000}
+main{background:#141418 url(wide.webp?v=2620b296d5) center/auto 100% no-repeat}
+@media(max-aspect-ratio:1/1){main{background-image:url(tall.webp?v=95990f0ade);background-size:100% auto}}
+@media(min-aspect-ratio:2/1){main{background-size:cover}}
+#stage{opacity:0;transition:opacity .28s ease}
+#stage.ready{opacity:1}
+#loading{inset:auto auto 4% 50%;bottom:max(5%,28px);width:max-content;transform:translateX(-50%);letter-spacing:.22em;gap:10px;color:#f4dec2;font:15px "Songti SC",SimSun,serif;background:none;text-shadow:0 2px 6px #000,0 1px 2px #000}
+#loading:not(.error):after{content:"";height:1px;width:120px;background:linear-gradient(90deg,transparent,#ffdca3,transparent) -120px/100% no-repeat;animation:light 1.7s ease-in-out infinite}
+@keyframes light{to{background-position:120px}}
+#loading:not([hidden])~*{pointer-events:none}
+body:not([data-state]) footer,body:not([data-state]) #back{display:none}
+#books .binding{touch-action:pan-y}
+footer>:not(a){pointer-events:none}
+@media(prefers-reduced-motion:reduce){#stage{transition:none}#loading:not(.error):after{animation:none;background-position:center}}
+@media(max-width:550px) and (orientation:landscape){body[data-state=shelf] footer{bottom:13%}}
+</style><link rel="license" href="licenses.txt"></head>
+<body><main id="main"><canvas id="stage" aria-hidden="true"></canvas><div id="panel"><div id="top"><span id="eyebrow">The Archive</span></div></div>
+<header><img src="kuup.png?v=e1daa24a90" alt="Kuup AIGC"><button id="sound" aria-pressed="true"><svg viewBox="0 0 16 16"><path d="M1 6v5M5 2v12M9 5v6M13 3v10"/></svg><span>音效 · 开</span></button></header>
+<div id="controls"><div id="books" aria-hidden="true"></div><button id="dial" hidden class="clickable" aria-label="推近密码转盘"></button><a class="clickable" id="link" hidden target="_blank" rel="noopener" aria-label="查看作品"></a></div>
+<footer><div id="label" aria-live="polite"></div><a id="open" hidden target="_blank" rel="noopener">进入作品　↗</a><div id="help">点击下方轮盘选作品　·　按住鼠标中键拖动，旋转视角</div></footer>
+<button class="back" id="home" hidden title="Esc"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a7 7 0 1 1 .3 6M4 3v5h5"/></svg>回到正面</button><button id="back" class="back" hidden>←　返回藏柜</button><button id="listBtn" class="back">作品目录　＋</button>
+<dialog id="catalog"><h2>作品目录</h2><button id="done" aria-label="关闭目录">×</button><nav></nav></dialog><div id="loading" role="status">正在点亮藏书室</div>
+</main><script>window.assets=Object.fromEntries(Object.entries({"nave.bin":"nave.bin?v=4b7b71bcc9","surface.bin":"surface.bin?v=0750681ddc","reflections.bin":"reflections.bin?v=02f25e1667"}).map(([k,url])=>[k,fetch(url).then(r=>{if(!r.ok)throw Error(k);return r.arrayBuffer()})]))</script><script src="room.js?v=a0f4ec56bd"></script></body></html>

@@ -11,31 +11,11 @@
   const audioToggle = document.querySelector("[data-audio-toggle]");
   const enterWorks = document.querySelector("[data-enter-works]");
   const showcase = document.querySelector("[data-sticky-showcase]");
-  const workVisuals = [...document.querySelectorAll("[data-work-visual]")];
-  const workCopies = [...document.querySelectorAll("[data-work-copy]")];
-  const workTriggers = [...document.querySelectorAll("[data-work-trigger]")];
-  const workNumber = document.querySelector("[data-work-number]");
-  const workPrevious = document.querySelector("[data-work-prev]");
-  const workNext = document.querySelector("[data-work-next]");
-  const categoryTriggers = [...document.querySelectorAll("[data-category-trigger]")];
-  const featuredLink = document.querySelector("[data-featured-link]");
-  const featuredImage = document.querySelector("[data-featured-image]");
-  const featuredType = document.querySelector("[data-featured-type]");
-  const featuredTitle = document.querySelector("[data-featured-title]");
-  const featuredDescription = document.querySelector("[data-featured-description]");
-  const featuredButton = document.querySelector("[data-featured-button]");
-  const itemNumber = document.querySelector("[data-item-number]");
-  const itemTotal = document.querySelector("[data-item-total]");
-  const itemPrevious = document.querySelector("[data-item-prev]");
-  const itemNext = document.querySelector("[data-item-next]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
   const AMBIENT_VOLUME = 0.38;
 
-  let activeWork = 0;
-  let activeCategory = Math.max(0, categoryTriggers.findIndex((tab) => tab.getAttribute("aria-selected") === "true"));
-  let activeItem = 0;
   let pointerX = 0;
   let pointerY = 0;
   let currentX = 0;
@@ -46,27 +26,6 @@
   let lastCardSoundAt = 0;
   let cardAudioContext;
   let ambientFadeFrame;
-
-  const workCatalog = {
-    ui: [
-      { title: "WE ARE 26", type: "UI / PHYSICS INTERACTION", description: "基于网页物理反馈制作的可拖拽吊牌交互。", image: "lanyard/assets/lanyard-natural-thin-cord-v3.png", href: "lanyard/" },
-    ],
-    ip: [
-      { title: "布蜥蜥的一天", type: "IP / CHARACTER DESIGN", description: "原创角色设定、性格表达与系列视觉延展。", image: "buxix-case/assets/06-card-cover.jpg", href: "buxix-case/" },
-    ],
-    video: [
-      { title: "AE买量广告", type: "VIDEO / GAME AD", description: "潮守澪摇铃，乌羽迅掷信。第三张牌翻过来，胧御前从金色日蚀中现身。", image: "assets/covers/ae-game-ad-v10.webp", href: "viewer/?work=night-parade" },
-      { title: "熔岩巨龙对决", type: "VIDEO / GAME BATTLE CG", description: "围绕巨龙对决、技能爆发与环境响应完成的战斗 CG。", image: "assets/covers/game-cg-duel-cover.png", href: "viewer/?work=dragon-duel" },
-      { title: "古风江湖叙事", type: "VIDEO / NARRATIVE FILM", description: "以人物关系、江湖氛围与连续镜头组织完成的叙事影像。", image: "assets/covers/costume-narrative-cover.png", href: "viewer/?work=jianghu-story" },
-      { title: "生椰拿铁广告", type: "VIDEO / COMMERCIAL FILM", description: "从产品视觉、场景设计到成片节奏独立完成的 AIGC 广告。", image: "assets/covers/coconut-latte-cover.png", href: "viewer/?work=coconut-latte" },
-      { title: "游戏 CG 角色展示", type: "VIDEO / CHARACTER CG", description: "围绕角色气质、服装细节与镜头表现制作的游戏 CG。", image: "assets/covers/game-cg-character-cover.png", href: "viewer/?work=game-cg-character" },
-      { title: "机器人公司宣传片", type: "VIDEO / BRAND FILM", description: "面向机器人企业形象与产品能力制作的品牌宣传影像。", image: "assets/covers/robot-company-cover.png", href: "viewer/?work=robot-company" },
-      { title: "Blender 3D建模渲染视频", type: "VIDEO / BLENDER 3D", description: "雨后的港区高架上，钛灰色 17 号驶出水雾，沿干线追上白色 27 号。两车相差 0.02 秒冲过终点。", image: "assets/covers/rainline-17.webp", href: "viewer/?work=rainline" },
-    ],
-    game: [
-      { title: "百味守阵", type: "GAME / PLAYABLE DEMO", description: "独立完成概念、美术与玩法落地的浏览器放置策略 Demo。", image: "assets/covers/baiwei-shouzhen-cover-v8-anime-tactician.png", href: "game/" },
-    ],
-  };
 
   if (ambientAudio) {
     ambientAudio.volume = 0;
@@ -247,105 +206,16 @@
   };
 
   const prewarmAmbientAudio = () => {
-    if (!ambientAudio || reducedMotion.matches) return;
+    if (!ambientAudio || reducedMotion.matches || audioPrimed || soundEnabled) return;
 
     ambientAudio.muted = true;
     ambientAudio.volume = 0;
     ambientAudio.play().catch(() => {});
   };
 
-  const playActiveVideo = (index) => {
-    workVisuals.forEach((visual, visualIndex) => {
-      const video = visual.querySelector("video");
-      if (!video) return;
-
-      if (visualIndex === index) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    });
-  };
-
-  const setActiveWork = (index) => {
-    const next = clamp(index, 0, workTriggers.length - 1);
-    if (next === activeWork && workCopies[next]?.classList.contains("is-active")) {
-      return;
-    }
-
-    workVisuals[activeWork]?.classList.remove("is-active");
-    workCopies[activeWork]?.classList.remove("is-active");
-    workCopies[activeWork]?.setAttribute("aria-hidden", "true");
-    workTriggers[activeWork]?.classList.remove("is-active");
-
-    activeWork = next;
-
-    workVisuals[activeWork]?.classList.add("is-active");
-    workCopies[activeWork]?.classList.add("is-active");
-    workCopies[activeWork]?.removeAttribute("aria-hidden");
-    workTriggers[activeWork]?.classList.add("is-active");
-
-    if (workNumber) {
-      workNumber.textContent = String(activeWork + 1).padStart(2, "0");
-    }
-
-    playActiveVideo(activeWork);
-  };
-
-  const renderFeaturedItem = () => {
-    const categoryKey = categoryTriggers[activeCategory]?.dataset.categoryTrigger;
-    const items = workCatalog[categoryKey] || [];
-    if (!items.length) return;
-    activeItem = (activeItem + items.length) % items.length;
-    const item = items[activeItem];
-
-    if (featuredLink) {
-      featuredLink.href = item.href;
-      featuredLink.setAttribute("aria-label", "打开" + item.title);
-      featuredLink.classList.toggle("work-visual--light-object", Boolean(item.lightObject));
-    }
-    if (featuredImage) {
-      featuredImage.src = item.image;
-      featuredImage.alt = item.title;
-    }
-    if (featuredType) featuredType.textContent = item.type;
-    if (featuredTitle) featuredTitle.textContent = item.title;
-    if (featuredDescription) featuredDescription.textContent = item.description;
-    if (featuredButton) featuredButton.href = item.href;
-    if (itemNumber) itemNumber.textContent = String(activeItem + 1).padStart(2, "0");
-    if (itemTotal) itemTotal.textContent = String(items.length).padStart(2, "0");
-
-    const hasMultiple = items.length > 1;
-    if (itemPrevious) itemPrevious.disabled = !hasMultiple;
-    if (itemNext) itemNext.disabled = !hasMultiple;
-  };
-
-  const setActiveCategory = (index, moveFocus = false) => {
-    if (categoryTriggers.length === 0) return;
-    activeCategory = (index + categoryTriggers.length) % categoryTriggers.length;
-    activeItem = 0;
-
-    categoryTriggers.forEach((trigger, triggerIndex) => {
-      const selected = triggerIndex === activeCategory;
-      trigger.classList.toggle("is-active", selected);
-      trigger.setAttribute("aria-selected", String(selected));
-      trigger.tabIndex = selected ? 0 : -1;
-    });
-
-    renderFeaturedItem();
-    if (moveFocus) categoryTriggers[activeCategory].focus();
-  };
-
-  const stepFeaturedItem = (direction) => {
-    const categoryKey = categoryTriggers[activeCategory]?.dataset.categoryTrigger;
-    const items = workCatalog[categoryKey] || [];
-    if (items.length < 2) return;
-    activeItem = (activeItem + direction + items.length) % items.length;
-    renderFeaturedItem();
-  };
-
   const updateHeroPointer = () => {
     if (!hero || reducedMotion.matches) return;
+    if (window.scrollY >= hero.offsetHeight) { window.requestAnimationFrame(updateHeroPointer); return; }
     currentX += (pointerX - currentX) * 0.075;
     currentY += (pointerY - currentY) * 0.075;
     hero.style.setProperty("--mx", currentX.toFixed(4));
@@ -404,17 +274,6 @@
     window.requestAnimationFrame(updateOrbit);
   };
 
-  const updateShowcaseByScroll = () => {
-    if (!showcase || workTriggers.length === 0) return;
-
-    const rect = showcase.getBoundingClientRect();
-    const distance = Math.max(1, rect.height - window.innerHeight);
-    const progress = clamp(-rect.top / distance, 0, 1);
-    const index = clamp(Math.floor(progress * workTriggers.length), 0, workTriggers.length - 1);
-
-    setActiveWork(index);
-  };
-
   hero?.addEventListener("pointermove", (event) => {
     const rect = hero.getBoundingClientRect();
     pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -451,51 +310,7 @@
     showcase?.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
   });
 
-  const scrollToWork = (index) => {
-    if (!showcase || workTriggers.length === 0) return;
-    const wrappedIndex = (index + workTriggers.length) % workTriggers.length;
-    setActiveWork(wrappedIndex);
-    const targetTop =
-      window.scrollY +
-      showcase.getBoundingClientRect().top +
-      ((showcase.offsetHeight - window.innerHeight) / workTriggers.length) * wrappedIndex +
-      4;
-
-    window.scrollTo({
-      top: targetTop,
-      behavior: reducedMotion.matches ? "auto" : "smooth",
-    });
-  };
-
-  workTriggers.forEach((trigger, index) => {
-    trigger.addEventListener("click", () => {
-      scrollToWork(index);
-    });
-  });
-
-  workPrevious?.addEventListener("click", () => scrollToWork(activeWork - 1));
-  workNext?.addEventListener("click", () => scrollToWork(activeWork + 1));
-
-  categoryTriggers.forEach((trigger, index) => {
-    trigger.addEventListener("click", () => setActiveCategory(index));
-  });
-  itemPrevious?.addEventListener("click", () => stepFeaturedItem(-1));
-  itemNext?.addEventListener("click", () => stepFeaturedItem(1));
-
-  document.addEventListener("keydown", (event) => {
-    primeAudio();
-
-    if (!event.target.closest?.(".work-rail")) return;
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      setActiveCategory(activeCategory + 1, true);
-    }
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      setActiveCategory(activeCategory - 1, true);
-    }
-  });
-
+  document.addEventListener("keydown", primeAudio);
   ["pointerdown", "wheel", "touchstart"].forEach((eventName) => {
     window.addEventListener(eventName, primeAudio, { once: true, passive: true });
   });
@@ -506,7 +321,6 @@
   window.addEventListener("load", () => {
     body.classList.remove("is-loading");
     prewarmAmbientAudio();
-    setActiveCategory(activeCategory);
   });
 
   window.setTimeout(() => body.classList.remove("is-loading"), 900);
@@ -516,5 +330,62 @@
   } else {
     updateHeroPointer();
     window.requestAnimationFrame(updateOrbit);
+  }
+  // Keep the heavy hero off the critical path when following a link back to #works.
+  const room = showcase.querySelector('iframe')
+  const video = hero.querySelector('video')
+  const head = document.querySelector('.site-header')
+  const direct = location.hash === '#works'
+  let mounted = false, heroLoaded = false
+  function showHero() {
+    if (!heroLoaded) {
+      heroLoaded = true
+      for (const image of hero.querySelectorAll('img[data-src]')) image.src = image.dataset.src
+      video.src = video.querySelector('source').dataset.src
+    }
+    if (video.paused) video.play().catch(() => {})
+  }
+  function mount() {
+    if (mounted) return
+    mounted = true
+    // Replacing a blank frame avoids an extra Back step on phones.
+    room.contentWindow.location.replace(room.dataset.src)
+  }
+  if (direct) {
+    document.documentElement.classList.add('instant')
+    setTimeout(() => document.documentElement.classList.remove('instant'), 700)
+    mount()
+    showcase.scrollIntoView({behavior:'instant'})
+    body.classList.remove('is-loading')
+  } else showHero()
+  new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio > 0) mount()
+    head.hidden = entry.intersectionRatio > .53
+  }, {threshold:[0,.01,.53]}).observe(showcase)
+  new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio > 0) showHero()
+    else video.pause()
+  }, {threshold:[0,.005]}).observe(hero)
+  enterWorks.addEventListener('click', mount)
+  document.querySelectorAll('a[href="#works"]').forEach(a => a.addEventListener('click',mount))
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || e.source !== room.contentWindow) return
+    if (e.data === 'kuup-home') {
+      showHero()
+      if (location.hash === '#works') history.replaceState(null,'',location.pathname + location.search)
+      window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'})
+    }
+    if (e.data === 'kuup-muted' && soundEnabled) {
+      soundManuallySet = true
+      setSoundState(false)
+    }
+  })
+  if (!direct && !navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || '')) {
+    const prepare = () => {
+      if (document.hidden) return
+      if (window.requestIdleCallback) requestIdleCallback(mount, {timeout:2000})
+      else setTimeout(mount, 350)
+    }
+    window.addEventListener('load',prepare,{once:true})
   }
 })();

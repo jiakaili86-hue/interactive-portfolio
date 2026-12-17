@@ -7,12 +7,20 @@
   <title>KUUP AIGC | Interactive Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="home.css?v=rainline-1">
   <script>
     document.documentElement.classList.add("js");
   </script>
-  <script src="home.js?v=rainline-1" defer></script>
+  <style>
+    .site-header[hidden]{display:none}
+    #works{height:100vh;height:100dvh;position:relative;background:#101114}
+    #works iframe{display:block;width:100%;height:100%;border:none}
+    #works noscript{position:absolute;inset:50% auto auto 40%}
+    html.instant{scroll-behavior:auto}
+    :root{--font-body:"Noto Sans SC",Arial,sans-serif}
+  </style>
+  <script src="home.js?v=clockwork-83c1d72f9f" defer></script>
 </head>
 <body class="is-loading">
   <a class="skip-link" href="#works">跳到作品展示</a>
@@ -35,51 +43,51 @@
 
   <main>
     <section class="orbit-hero" aria-label="作品集首页动态封面" data-orbit-hero>
-      <video class="hero-bg hero-bg--video" poster="assets/portfolio-backgrounds/kuup-hooded-figure-reference.png" autoplay muted loop playsinline>
-        <source src="assets/portfolio-backgrounds/kuup-hero-motion.mp4" type="video/mp4">
+      <video class="hero-bg hero-bg--video" poster="assets/portfolio-backgrounds/kuup-hooded-figure-reference-small.jpg" autoplay muted loop playsinline>
+        <source data-src="assets/portfolio-backgrounds/kuup-hero-motion.mp4" type="video/mp4">
       </video>
       <div class="hero-wash" aria-hidden="true"></div>
       <div class="hero-noise" aria-hidden="true"></div>
 
       <div class="orbit-stage" data-orbit-stage aria-label="循环作品预览">
         <a class="orbit-tile" href="viewer/?work=dragon-duel" data-orbit-tile data-project="熔岩巨龙对决" data-medium="游戏战斗 CG · 43 秒" aria-label="打开熔岩巨龙对决播放页">
-          <img src="assets/covers/game-cg-duel-cover.png" alt="动漫双角色在熔岩巨龙战场对决的封面海报">
+          <img decoding="async" data-src="assets/covers/game-cg-duel-cover.png" alt="动漫双角色在熔岩巨龙战场对决的封面海报">
           <span>熔岩巨龙对决</span>
         </a>
         <a class="orbit-tile orbit-tile--tall" href="viewer/?work=jianghu-story" data-orbit-tile data-project="古风江湖叙事" data-medium="AIGC 叙事影像 · 50 秒" aria-label="打开古风江湖叙事播放页">
-          <img src="assets/covers/costume-narrative-cover.png" alt="">
+          <img decoding="async" data-src="assets/covers/costume-narrative-cover.png" alt="">
           <span>古风江湖叙事</span>
         </a>
         <a class="orbit-tile" href="viewer/?work=rainline" data-orbit-tile data-project="Blender 3D建模渲染视频" data-medium="赛车短片 · 24 秒" aria-label="打开Blender 3D建模渲染视频播放页">
-          <img src="assets/covers/rainline-17.webp" alt="钛灰色 17 号赛车掠过雨后的高架赛道">
+          <img decoding="async" data-src="assets/covers/rainline-17.webp" alt="钛灰色 17 号赛车掠过雨后的高架赛道">
           <span>Blender 3D建模渲染视频</span>
         </a>
         <a class="orbit-tile orbit-tile--wide" href="buxix-case/" data-orbit-tile data-project="布蜥蜥的一天" data-medium="原创 IP · 角色设定" aria-label="打开布蜥蜥的一天原创 IP 作品">
-          <img src="buxix-case/assets/06-card-cover.jpg" alt="布蜥蜥以滑板姿态递出棒棒糖的 IP 作品封面">
+          <img decoding="async" data-src="buxix-case/assets/06-card-cover.jpg" alt="布蜥蜥以滑板姿态递出棒棒糖的 IP 作品封面">
           <span>布蜥蜥的一天</span>
         </a>
         <a class="orbit-tile" href="viewer/?work=coconut-latte" data-orbit-tile data-project="生椰拿铁广告" data-medium="AIGC 商业广告 · 33 秒" aria-label="打开生椰拿铁广告播放页">
-          <img src="assets/covers/coconut-latte-cover.png" alt="蓝天海岛场景中的生椰拿铁广告封面">
+          <img decoding="async" data-src="assets/covers/coconut-latte-cover.png" alt="蓝天海岛场景中的生椰拿铁广告封面">
           <span>生椰拿铁广告</span>
         </a>
         <a class="orbit-tile orbit-tile--tall" href="lanyard/" data-orbit-tile data-project="WE ARE 26" data-medium="网页交互 · 物理模拟" aria-label="打开 WE ARE 26 物理吊牌交互作品">
-          <img src="lanyard/assets/lanyard-natural-thin-cord-v3.png" alt="白衣人物以细黑圆绳自然佩戴黑色世界杯吊牌">
+          <img decoding="async" data-src="lanyard/assets/lanyard-natural-thin-cord-v3.png" alt="白衣人物以细黑圆绳自然佩戴黑色世界杯吊牌">
           <span>WE ARE 26</span>
         </a>
         <a class="orbit-tile" href="viewer/?work=game-cg-character" data-orbit-tile data-project="游戏 CG 角色展示" data-medium="AIGC 角色 CG · 66 秒" aria-label="打开游戏 CG 角色展示播放页">
-          <img src="assets/covers/game-cg-character-cover.png" alt="圣堂场景中的三位游戏 CG 角色展示封面">
+          <img decoding="async" data-src="assets/covers/game-cg-character-cover.png" alt="圣堂场景中的三位游戏 CG 角色展示封面">
           <span>游戏 CG 角色展示</span>
         </a>
         <a class="orbit-tile" href="game/" data-orbit-tile data-project="百味守阵" data-medium="浏览器游戏 · 可试玩 Demo" aria-label="打开百味守阵放置类游戏 Demo">
-          <img src="assets/covers/baiwei-shouzhen-cover-v8-anime-tactician.png" alt="百味守阵原创女阵线师在东方幻想山城指挥食灵守阵的二次元游戏封面">
+          <img decoding="async" data-src="assets/covers/baiwei-shouzhen-cover-v8-anime-tactician.png" alt="百味守阵原创女阵线师在东方幻想山城指挥食灵守阵的二次元游戏封面">
           <span>百味守阵</span>
         </a>
         <a class="orbit-tile" href="viewer/?work=night-parade" data-orbit-tile data-project="AE买量广告" data-medium="抽卡游戏广告 · 11.2 秒" aria-label="打开AE买量广告播放页">
-          <img src="assets/covers/ae-game-ad-v10.webp" alt="AE买量广告，胧御前手持金扇，潮守澪与乌羽迅从两侧卡牌中亮相">
+          <img decoding="async" data-src="assets/covers/ae-game-ad-v10.webp" alt="AE买量广告，胧御前手持金扇，潮守澪与乌羽迅从两侧卡牌中亮相">
           <span>AE买量广告</span>
         </a>
         <a class="orbit-tile" href="viewer/?work=robot-company" data-orbit-tile data-project="机器人公司宣传片" data-medium="AIGC 品牌影像 · 105 秒" aria-label="打开机器人公司宣传片播放页">
-          <img src="assets/covers/robot-company-cover.png" alt="机器人公司宣传片海报封面">
+          <img decoding="async" data-src="assets/covers/robot-company-cover.png" alt="机器人公司宣传片海报封面">
           <span>机器人公司宣传片</span>
         </a>
       </div>
@@ -98,38 +106,9 @@
       </button>
     </section>
 
-    <section class="sticky-showcase work-browser" id="works" data-sticky-showcase aria-label="分类作品浏览">
-      <div class="sticky-viewport">
-        <img class="showcase-bg" src="assets/portfolio-backgrounds/kuup-hand-light-showcase.png" alt="">
-        <div class="showcase-wash" aria-hidden="true"></div>
-        <div class="showcase-grid" aria-hidden="true"></div>
-
-        <div class="work-visuals">
-          <a class="work-visual is-active" href="viewer/?work=night-parade" data-featured-link aria-label="打开AE买量广告">
-            <img src="assets/covers/ae-game-ad-v10.webp" alt="AE买量广告" data-featured-image>
-          </a>
-        </div>
-
-        <div class="work-copy">
-          <p class="work-index"><span data-item-number>01</span> / <span data-item-total>07</span></p>
-          <article class="work-card is-active">
-            <p class="work-type" data-featured-type>VIDEO / GAME AD</p>
-            <h2 data-featured-title>AE买量广告</h2>
-            <p data-featured-description>潮守澪摇铃，乌羽迅掷信。第三张牌翻过来，胧御前从金色日蚀中现身。</p>
-            <a href="viewer/?work=night-parade" data-featured-button>进入作品</a>
-          </article>
-        </div>
-
-        <nav class="work-rail" role="tablist" aria-label="作品分类">
-          <button type="button" role="tab" aria-selected="false" data-category-trigger="ui">UI · 01</button>
-          <button type="button" role="tab" aria-selected="false" data-category-trigger="ip">IP · 01</button>
-          <button class="is-active" type="button" role="tab" aria-selected="true" data-category-trigger="video">VIDEO · 07</button>
-          <button type="button" role="tab" aria-selected="false" data-category-trigger="game">GAME · 01</button>
-        </nav>
-
-        <button class="showcase-side showcase-side--prev" type="button" data-item-prev aria-label="上一个作品"><span aria-hidden="true">←</span></button>
-        <button class="showcase-side showcase-side--next" type="button" data-item-next aria-label="下一个作品"><span aria-hidden="true">→</span></button>
-      </div>
+    <section id="works" data-sticky-showcase aria-label="穹顶藏书室 · 作品集">
+      <iframe data-src="vault/?v=83c1d72f9f" title="藏书室 · 旋转轮盘选作品" allow="fullscreen"></iframe>
+      <noscript><a href="vault/">前往作品目录</a></noscript>
     </section>
 
     <section class="practice" aria-labelledby="practice-title">
